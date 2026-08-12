@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1020" />
-<title>Aula Teórica — TechStoreDB | Do Dado à Informação</title>
+<title>Aula Teórica - TechStoreDB | Do Dado à Informação</title>
 <style>
 :root{
   --bg:#0b1020;
@@ -50,6 +50,10 @@ h3{font-size:clamp(18px,2.4vw,26px);margin:0 0 10px;color:#dbeafe}p,li{font-size
 .note{border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.08);border-radius:18px;padding:clamp(14px,2.4vw,24px);margin:14px 0}.note p:last-child{margin-bottom:0}.warnbox{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.08)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,20px)}.tile{border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.72);border-radius:18px;padding:clamp(14px,2.4vw,24px);min-height:74px}.tile strong{display:block;font-size:clamp(16px,2vw,23px);margin-bottom:8px;color:#fff}.tile span{font-size:clamp(14px,1.5vw,18px);color:var(--muted);line-height:1.35}.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.kpi span{border:1px solid rgba(96,165,250,.25);background:rgba(96,165,250,.09);border-radius:999px;padding:9px 13px;font-size:clamp(14px,1.6vw,18px);font-weight:800;color:#dbeafe}
 pre{margin:12px 0 0;background:#07101f;border:1px solid #243044;border-radius:18px;color:#d1fae5;padding:clamp(14px,2.5vw,24px);font-size:clamp(13px,1.55vw,20px);line-height:1.42;overflow:auto;tab-size:2;white-space:pre;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}code{font-family:Consolas,Menlo,monospace;background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.18);padding:.1em .35em;border-radius:8px;color:#bae6fd}.diagram{font-family:Consolas,Menlo,monospace;background:#07101f;border:1px solid #243044;border-radius:18px;padding:clamp(16px,3vw,34px);font-size:clamp(17px,2.25vw,29px);line-height:1.65;text-align:center;color:#e0f2fe;overflow:auto;white-space:pre}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center;margin:18px 0}.flow .step{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:14px 10px;text-align:center;font-weight:850;color:#fff;font-size:clamp(14px,1.55vw,19px)}.flow .arrow{text-align:center;color:#7dd3fc;font-weight:900;font-size:22px}.tablewrap{overflow:auto;margin:14px 0;border-radius:16px;border:1px solid rgba(148,163,184,.2)}table{width:100%;border-collapse:collapse;background:rgba(15,23,42,.7);min-width:520px}th,td{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.16);font-size:clamp(14px,1.5vw,18px);text-align:left}th{color:#bfdbfe;background:rgba(30,41,59,.72)}td{color:#e5e7eb}.controls{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px clamp(12px,2vw,22px) calc(10px + var(--safe-bottom));display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,transparent,rgba(4,8,18,.85) 28%,rgba(4,8,18,.95));backdrop-filter:blur(10px)}button{appearance:none;border:1px solid rgba(148,163,184,.24);background:rgba(15,23,42,.88);color:#e5e7eb;border-radius:999px;padding:11px 14px;font-size:15px;font-weight:800;cursor:pointer}button.primary{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:rgba(125,211,252,.35);color:white;min-width:110px}button:hover{filter:brightness(1.08)}.select{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bfdbfe;font-weight:800;font-size:14px;padding:0 5px}.mobilehint{display:none}.title-slide .card{display:flex;flex-direction:column;justify-content:center}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:clamp(12px,1.5vw,16px);font-weight:900;color:#7dd3fc;margin-bottom:18px}.subtitle{font-size:clamp(19px,2.4vw,28px);line-height:1.35;color:#cbd5e1;max-width:900px}.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.badge{border:1px solid rgba(148,163,184,.2);background:rgba(15,23,42,.72);border-radius:999px;padding:10px 14px;color:#dbeafe;font-weight:800;font-size:clamp(13px,1.5vw,16px)}
+
+.indexOverlay{position:fixed;z-index:100;inset:0;display:none;align-items:center;justify-content:center;padding:calc(18px + var(--safe-top)) 14px calc(88px + var(--safe-bottom));background:rgba(2,6,23,.78);backdrop-filter:blur(14px)}
+.indexOverlay.open{display:flex}.indexPanel{width:min(720px,100%);max-height:86dvh;overflow:hidden;border:1px solid rgba(148,163,184,.25);border-radius:24px;background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(8,13,28,.98));box-shadow:var(--shadow);display:flex;flex-direction:column}.indexHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid rgba(148,163,184,.16)}.indexHead strong{font-size:18px;color:#fff}.indexList{overflow:auto;padding:10px}.indexItem{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border-radius:14px;padding:12px 14px;margin:3px 0;background:rgba(15,23,42,.5);border:1px solid rgba(148,163,184,.12);color:#e5e7eb}.indexItem span:first-child{color:#7dd3fc;font-weight:900;min-width:34px}.indexItem.active{background:rgba(37,99,235,.35);border-color:rgba(125,211,252,.36)}.focusMode .controls{background:rgba(4,8,18,.70)}.focusMode .deck{padding-bottom:calc(76px + var(--safe-bottom))}
+
 @media (max-width: 760px){
   .deck{padding:calc(10px + var(--safe-top)) 10px calc(72px + var(--safe-bottom))}.slide.active{gap:8px}.header{font-size:10px;letter-spacing:.12em}.header .pill{padding:7px 9px}.card{border-radius:20px;padding:18px 16px}.grid2,.grid3{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}pre{font-size:13px;white-space:pre;max-height:45dvh}.diagram{font-size:15px;text-align:left}.controls{gap:6px}.select{display:none}button{padding:10px 12px;font-size:14px}button.primary{min-width:86px}.mobilehint{display:inline}.bigq{padding-left:14px}h1{font-size:clamp(28px,9vw,42px)}p,li{font-size:clamp(16px,4.6vw,20px)}.lead{font-size:clamp(19px,5.6vw,25px)}.quote{font-size:clamp(22px,6.4vw,32px)}
 }
@@ -66,8 +70,8 @@ pre{margin:12px 0 0;background:#07101f;border:1px solid #243044;border-radius:18
   <div class="card">
     <div class="eyebrow">Aula Teórica</div>
     <h1>Do dado à informação com SQL</h1>
-    <p class="subtitle">Relacionamentos, JOINs, agregações, GROUP BY, HAVING, subconsultas, CASE e VIEW aplicados ao projeto integrador <b>TechStoreDB</b>.</p>
-    <div class="badge-row"><span class="badge">Banco de Dados</span><span class="badge">MySQL</span><span class="badge">Projeto Integrador</span><span class="badge">Responsivo para celular</span></div>
+    <p class="subtitle">Relacionamentos, JOINs, agregações, GROUP BY, HAVING, subconsultas, CASE e VIEW aplicados ao <b>TechStoreDB</b>.</p>
+    <div class="badge-row"><span class="badge">Banco de Dados</span><span class="badge">MySQL</span><span class="badge">SQL técnico</span></div>
   </div>
 </section>
 
@@ -334,7 +338,7 @@ WHERE v.id_venda IS NULL;</pre>
 <section class="slide" data-title="COUNT">
   <div class="header"><span class="pill"><b>20</b> COUNT</span><span class="counter"></span></div>
   <div class="card">
-    <h1>COUNT — contando registros</h1>
+    <h1>COUNT - contando registros</h1>
 <pre>SELECT
     COUNT(*) AS quantidade_clientes
 FROM clientes;</pre>
@@ -345,7 +349,7 @@ FROM clientes;</pre>
 <section class="slide" data-title="SUM">
   <div class="header"><span class="pill"><b>21</b> SUM</span><span class="counter"></span></div>
   <div class="card">
-    <h1>SUM — somando valores</h1>
+    <h1>SUM - somando valores</h1>
     <div class="bigq">Quanto a TechStore vendeu?</div>
 <pre>SELECT
     SUM(valor_total) AS faturamento
@@ -491,7 +495,7 @@ SENÃO
 <section class="slide" data-title="VIEW">
   <div class="header"><span class="pill"><b>31</b> VIEW</span><span class="counter"></span></div>
   <div class="card">
-    <h1>VIEW — consulta reutilizável</h1>
+    <h1>VIEW - consulta reutilizável</h1>
     <p class="lead">Quando um relatório é usado muitas vezes, podemos armazenar a consulta como uma <code>VIEW</code>.</p>
 <pre>CREATE VIEW vw_vendas_detalhadas AS
 SELECT
@@ -685,6 +689,17 @@ DECISÃO</div>
 </section>
 
 </main>
+
+<div class="indexOverlay" id="indexOverlay" aria-hidden="true">
+  <div class="indexPanel" role="dialog" aria-modal="true" aria-labelledby="indexTitle">
+    <div class="indexHead">
+      <strong id="indexTitle">Índice dos slides</strong>
+      <button id="closeIndex" aria-label="Fechar índice">Fechar</button>
+    </div>
+    <div class="indexList" id="indexList"></div>
+  </div>
+</div>
+
 <nav class="controls" aria-label="Navegação dos slides">
   <button id="prev" aria-label="Slide anterior">←</button>
   <button class="primary" id="next" aria-label="Próximo slide">Próximo</button>
@@ -696,37 +711,90 @@ DECISÃO</div>
 const slides=[...document.querySelectorAll('.slide')];
 const progress=document.getElementById('progress');
 const titleNow=document.getElementById('titleNow');
+const indexOverlay=document.getElementById('indexOverlay');
+const indexList=document.getElementById('indexList');
 let current=0;
+
+function pad(n){return String(n).padStart(2,'0')}
 function show(n){
   current=Math.max(0,Math.min(slides.length-1,n));
   slides.forEach((s,i)=>{
     s.classList.toggle('active',i===current);
-    const c=s.querySelector('.counter'); if(c)c.textContent=`${String(i+1).padStart(2,'0')}/${String(slides.length).padStart(2,'0')}`;
+    const c=s.querySelector('.counter');
+    if(c)c.textContent=`${pad(i+1)}/${pad(slides.length)}`;
   });
   progress.style.width=((current+1)/slides.length*100)+'%';
   titleNow.textContent=slides[current].dataset.title||'';
+  document.querySelectorAll('.indexItem').forEach((b,i)=>b.classList.toggle('active',i===current));
   history.replaceState(null,'','#'+(current+1));
 }
-document.getElementById('prev').onclick=()=>show(current-1);
-document.getElementById('next').onclick=()=>show(current+1);
-document.getElementById('fs').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
-document.getElementById('menu').onclick=()=>{
-  const itens=slides.map((s,i)=>`${i+1}. ${s.dataset.title||'Slide'}`).join('\n');
-  const chosen=prompt('Digite o número do slide:\n\n'+itens, String(current+1));
-  const n=parseInt(chosen,10); if(!isNaN(n)) show(n-1);
-};
+
+function buildIndex(){
+  indexList.innerHTML='';
+  slides.forEach((s,i)=>{
+    const item=document.createElement('button');
+    item.type='button';
+    item.className='indexItem';
+    item.innerHTML=`<span>${pad(i+1)}</span><span>${s.dataset.title||'Slide'}</span>`;
+    item.addEventListener('click',ev=>{ev.stopPropagation();closeIndex();show(i);});
+    indexList.appendChild(item);
+  });
+}
+function openIndex(){
+  buildIndex();
+  indexOverlay.classList.add('open');
+  indexOverlay.setAttribute('aria-hidden','false');
+  document.querySelectorAll('.indexItem').forEach((b,i)=>b.classList.toggle('active',i===current));
+}
+function closeIndex(){
+  indexOverlay.classList.remove('open');
+  indexOverlay.setAttribute('aria-hidden','true');
+}
+async function toggleFull(){
+  try{
+    if(document.fullscreenElement){ await document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ await document.documentElement.requestFullscreen(); }
+    else{ document.body.classList.toggle('focusMode'); }
+  }catch(e){ document.body.classList.toggle('focusMode'); }
+}
+
+function bind(id,fn){
+  const el=document.getElementById(id);
+  el.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();fn(e);});
+  el.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();fn(e);},{passive:false});
+}
+bind('prev',()=>show(current-1));
+bind('next',()=>show(current+1));
+bind('menu',openIndex);
+bind('fs',toggleFull);
+bind('closeIndex',closeIndex);
+indexOverlay.addEventListener('click',e=>{ if(e.target===indexOverlay) closeIndex(); });
+
 addEventListener('keydown',e=>{
+  if(indexOverlay.classList.contains('open')){
+    if(e.key==='Escape'){e.preventDefault();closeIndex();}
+    return;
+  }
   if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(current+1)}
   if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(current-1)}
-  if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
 });
+
 let startX=0,startY=0;
-addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+addEventListener('touchstart',e=>{
+  if(e.target.closest('button')||e.target.closest('.controls')||e.target.closest('.indexOverlay')) return;
+  startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;
+},{passive:true});
 addEventListener('touchend',e=>{
+  if(e.target.closest('button')||e.target.closest('.controls')||e.target.closest('.indexOverlay')) return;
   const dx=e.changedTouches[0].clientX-startX; const dy=e.changedTouches[0].clientY-startY;
   if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4){ dx<0?show(current+1):show(current-1); }
 },{passive:true});
-const start=(parseInt(location.hash.replace('#',''),10)||1)-1;show(start);
+
+const start=(parseInt(location.hash.replace('#',''),10)||1)-1;
+buildIndex();
+show(start);
 </script>
 </body>
 </html>
