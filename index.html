@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1020" />
+<title>Aula Teórica — TechStoreDB | Do Dado à Informação</title>
+<style>
+:root{
+  --bg:#0b1020;
+  --bg2:#111827;
+  --panel:#121a2d;
+  --panel2:#0f172a;
+  --line:#263247;
+  --text:#f8fafc;
+  --muted:#a9b6cc;
+  --soft:#dbeafe;
+  --brand:#38bdf8;
+  --brand2:#60a5fa;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --danger:#fb7185;
+  --shadow: 0 18px 60px rgba(0,0,0,.36);
+  --radius:22px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;overflow:hidden}
+body{touch-action:pan-y;background:
+  radial-gradient(circle at 80% 10%, rgba(56,189,248,.16), transparent 28%),
+  radial-gradient(circle at 10% 90%, rgba(96,165,250,.12), transparent 30%),
+  linear-gradient(135deg,#080d1d 0%,#101827 52%,#08101e 100%)}
+.deck{height:100dvh;width:100vw;position:relative;overflow:hidden;padding:calc(14px + var(--safe-top)) clamp(12px,2.6vw,30px) calc(76px + var(--safe-bottom))}
+.progress{position:fixed;z-index:30;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--ok));width:0%;transition:width .25s ease}
+.slide{display:none;height:100%;width:100%;max-width:1220px;margin:0 auto;position:relative}
+.slide.active{display:grid;grid-template-rows:auto minmax(0,1fr);gap:clamp(10px,2vh,22px);animation:fade .22s ease}
+@keyframes fade{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:clamp(11px,1.4vw,14px);letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.header .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(148,163,184,.18);border-radius:999px;background:rgba(15,23,42,.64);backdrop-filter:blur(10px)}
+.header b{color:#e0f2fe}.counter{white-space:nowrap;color:#bfdbfe}
+.card{height:100%;overflow:auto;background:linear-gradient(180deg,rgba(18,26,45,.93),rgba(10,17,32,.86));border:1px solid rgba(148,163,184,.18);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,4vw,48px);scrollbar-width:thin;scrollbar-color:#334155 transparent}
+.card::-webkit-scrollbar{width:8px}.card::-webkit-scrollbar-thumb{background:#334155;border-radius:99px}
+h1{margin:0 0 clamp(14px,2.2vh,28px);font-size:clamp(30px,5.1vw,62px);line-height:1.02;letter-spacing:-.045em;color:#fff;max-width:1080px}
+h2{font-size:clamp(22px,3.4vw,38px);margin:0 0 18px;letter-spacing:-.03em;color:#fff}
+h3{font-size:clamp(18px,2.4vw,26px);margin:0 0 10px;color:#dbeafe}p,li{font-size:clamp(17px,2.05vw,25px);line-height:1.46;color:#e5e7eb}p{margin:0 0 14px}ul,ol{padding-left:1.2em;margin:0 0 14px}li{margin:.42em 0}
+.small{font-size:clamp(14px,1.55vw,18px);color:var(--muted)}.lead{font-size:clamp(21px,3vw,34px);line-height:1.28;color:#f8fafc;font-weight:650;letter-spacing:-.02em}.muted{color:var(--muted)}.accent{color:#7dd3fc}.ok{color:#86efac}.warn{color:#fde68a}.danger{color:#fda4af}
+.bigq{font-size:clamp(24px,4vw,48px);line-height:1.18;font-weight:850;letter-spacing:-.04em;color:#fff;margin:clamp(10px,2vh,22px) 0;padding-left:18px;border-left:5px solid var(--brand)}
+.quote{font-size:clamp(23px,3.8vw,46px);line-height:1.18;font-weight:850;letter-spacing:-.04em;color:#fff;background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(52,211,153,.08));border:1px solid rgba(125,211,252,.24);border-radius:22px;padding:clamp(18px,3vw,34px)}
+.note{border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.08);border-radius:18px;padding:clamp(14px,2.4vw,24px);margin:14px 0}.note p:last-child{margin-bottom:0}.warnbox{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.08)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);align-items:start}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,20px)}.tile{border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.72);border-radius:18px;padding:clamp(14px,2.4vw,24px);min-height:74px}.tile strong{display:block;font-size:clamp(16px,2vw,23px);margin-bottom:8px;color:#fff}.tile span{font-size:clamp(14px,1.5vw,18px);color:var(--muted);line-height:1.35}.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.kpi span{border:1px solid rgba(96,165,250,.25);background:rgba(96,165,250,.09);border-radius:999px;padding:9px 13px;font-size:clamp(14px,1.6vw,18px);font-weight:800;color:#dbeafe}
+pre{margin:12px 0 0;background:#07101f;border:1px solid #243044;border-radius:18px;color:#d1fae5;padding:clamp(14px,2.5vw,24px);font-size:clamp(13px,1.55vw,20px);line-height:1.42;overflow:auto;tab-size:2;white-space:pre;box-shadow:inset 0 0 0 1px rgba(255,255,255,.02)}code{font-family:Consolas,Menlo,monospace;background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.18);padding:.1em .35em;border-radius:8px;color:#bae6fd}.diagram{font-family:Consolas,Menlo,monospace;background:#07101f;border:1px solid #243044;border-radius:18px;padding:clamp(16px,3vw,34px);font-size:clamp(17px,2.25vw,29px);line-height:1.65;text-align:center;color:#e0f2fe;overflow:auto;white-space:pre}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center;margin:18px 0}.flow .step{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:14px 10px;text-align:center;font-weight:850;color:#fff;font-size:clamp(14px,1.55vw,19px)}.flow .arrow{text-align:center;color:#7dd3fc;font-weight:900;font-size:22px}.tablewrap{overflow:auto;margin:14px 0;border-radius:16px;border:1px solid rgba(148,163,184,.2)}table{width:100%;border-collapse:collapse;background:rgba(15,23,42,.7);min-width:520px}th,td{padding:12px 14px;border-bottom:1px solid rgba(148,163,184,.16);font-size:clamp(14px,1.5vw,18px);text-align:left}th{color:#bfdbfe;background:rgba(30,41,59,.72)}td{color:#e5e7eb}.controls{position:fixed;z-index:40;left:0;right:0;bottom:0;padding:10px clamp(12px,2vw,22px) calc(10px + var(--safe-bottom));display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,transparent,rgba(4,8,18,.85) 28%,rgba(4,8,18,.95));backdrop-filter:blur(10px)}button{appearance:none;border:1px solid rgba(148,163,184,.24);background:rgba(15,23,42,.88);color:#e5e7eb;border-radius:999px;padding:11px 14px;font-size:15px;font-weight:800;cursor:pointer}button.primary{background:linear-gradient(135deg,#0284c7,#2563eb);border-color:rgba(125,211,252,.35);color:white;min-width:110px}button:hover{filter:brightness(1.08)}.select{max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bfdbfe;font-weight:800;font-size:14px;padding:0 5px}.mobilehint{display:none}.title-slide .card{display:flex;flex-direction:column;justify-content:center}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:clamp(12px,1.5vw,16px);font-weight:900;color:#7dd3fc;margin-bottom:18px}.subtitle{font-size:clamp(19px,2.4vw,28px);line-height:1.35;color:#cbd5e1;max-width:900px}.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.badge{border:1px solid rgba(148,163,184,.2);background:rgba(15,23,42,.72);border-radius:999px;padding:10px 14px;color:#dbeafe;font-weight:800;font-size:clamp(13px,1.5vw,16px)}
+@media (max-width: 760px){
+  .deck{padding:calc(10px + var(--safe-top)) 10px calc(72px + var(--safe-bottom))}.slide.active{gap:8px}.header{font-size:10px;letter-spacing:.12em}.header .pill{padding:7px 9px}.card{border-radius:20px;padding:18px 16px}.grid2,.grid3{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg)}pre{font-size:13px;white-space:pre;max-height:45dvh}.diagram{font-size:15px;text-align:left}.controls{gap:6px}.select{display:none}button{padding:10px 12px;font-size:14px}button.primary{min-width:86px}.mobilehint{display:inline}.bigq{padding-left:14px}h1{font-size:clamp(28px,9vw,42px)}p,li{font-size:clamp(16px,4.6vw,20px)}.lead{font-size:clamp(19px,5.6vw,25px)}.quote{font-size:clamp(22px,6.4vw,32px)}
+}
+@media (orientation:landscape) and (max-height:520px){.deck{padding-top:8px}.card{padding:16px 22px}h1{font-size:30px;margin-bottom:10px}p,li{font-size:16px}.lead{font-size:20px}.bigq{font-size:24px}.header{display:none}.controls{padding-top:6px;padding-bottom:6px}pre{max-height:42vh;font-size:12px}}
+@media print{body{overflow:visible;background:white;color:#111}.deck{height:auto;padding:0}.slide{display:block;height:auto;page-break-after:always;max-width:none}.card{box-shadow:none;border:1px solid #ccc;background:white;color:#111;min-height:95vh}h1,h2,h3,p,li{color:#111}.header,.controls,.progress{display:none}pre,.diagram,.tile{background:#f6f7f9;color:#111;border-color:#ddd}.quote,.note{background:#f6f7f9;color:#111}.grid2,.grid3{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck" id="deck">
+
+<section class="slide title-slide active" data-title="Capa">
+  <div class="header"><span class="pill"><b>TechStoreDB</b> SQL na prática</span><span class="counter"></span></div>
+  <div class="card">
+    <div class="eyebrow">Aula Teórica</div>
+    <h1>Do dado à informação com SQL</h1>
+    <p class="subtitle">Relacionamentos, JOINs, agregações, GROUP BY, HAVING, subconsultas, CASE e VIEW aplicados ao projeto integrador <b>TechStoreDB</b>.</p>
+    <div class="badge-row"><span class="badge">Banco de Dados</span><span class="badge">MySQL</span><span class="badge">Projeto Integrador</span><span class="badge">Responsivo para celular</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Ideia central">
+  <div class="header"><span class="pill"><b>01</b> Ideia central</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Hoje a pergunta muda</h1>
+    <div class="grid2">
+      <div class="tile"><strong>Ontem</strong><span>Como organizar os dados corretamente?</span></div>
+      <div class="tile"><strong>Hoje</strong><span>Como obter informação útil desses dados?</span></div>
+    </div>
+    <div class="quote">“Até agora aprendemos a guardar dados. A partir de hoje vamos aprender a fazer perguntas ao banco.”</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Ponto de partida">
+  <div class="header"><span class="pill"><b>02</b> Ponto de partida</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Uma tabela isolada responde pouco</h1>
+    <div class="tablewrap"><table><thead><tr><th>id_cliente</th><th>nome</th><th>cidade</th></tr></thead><tbody><tr><td>1</td><td>Ana Souza</td><td>Ibirité</td></tr><tr><td>2</td><td>Bruno Lima</td><td>Contagem</td></tr><tr><td>3</td><td>Carla Mendes</td><td>Belo Horizonte</td></tr></tbody></table></div>
+    <div class="bigq">Só olhando essa tabela, conseguimos saber quanto Ana comprou?</div>
+    <p class="muted">Resposta esperada: não. A compra está em outra tabela.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Dados relacionados">
+  <div class="header"><span class="pill"><b>03</b> Dados relacionados</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>O nome não está em vendas</h1>
+    <div class="tablewrap"><table><thead><tr><th>id_venda</th><th>id_cliente</th><th>id_funcionario</th><th>valor_total</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>2</td><td>3799.00</td></tr><tr><td>2</td><td>3</td><td>1</td><td>799.00</td></tr><tr><td>3</td><td>1</td><td>1</td><td>259.90</td></tr></tbody></table></div>
+    <p class="lead">Na tabela <b>vendas</b>, Ana aparece como <code>id_cliente = 1</code>.</p>
+    <div class="note"><p><b>Pergunta importante:</b> como o banco descobre que o cliente 1 é Ana Souza?</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Dado x Informação">
+  <div class="header"><span class="pill"><b>04</b> Conceito</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Dado x informação</h1>
+    <div class="grid2">
+      <div class="tile"><strong>Dado</strong><span>Valor armazenado: <br><code>1</code>, <code>3799.00</code>, <code>PAGA</code>.</span></div>
+      <div class="tile"><strong>Informação</strong><span>Dado com contexto: cliente, produto, quantidade, vendedor e situação.</span></div>
+    </div>
+    <div class="quote">Banco de dados não existe apenas para guardar dados. Ele existe para transformar dados em informação.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Tabelas do projeto">
+  <div class="header"><span class="pill"><b>05</b> TechStoreDB</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>As informações estão separadas por responsabilidade</h1>
+    <div class="grid3">
+      <div class="tile"><strong>Clientes</strong><span>Quem compra</span></div><div class="tile"><strong>Vendas</strong><span>A operação comercial</span></div><div class="tile"><strong>Itens</strong><span>Produtos vendidos</span></div><div class="tile"><strong>Produtos</strong><span>Catálogo e estoque</span></div><div class="tile"><strong>Pagamentos</strong><span>Recebimento</span></div><div class="tile"><strong>Funcionários</strong><span>Responsáveis pela venda</span></div>
+    </div>
+    <p class="lead">Para montar relatórios completos, precisamos relacionar tabelas.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="JOIN">
+  <div class="header"><span class="pill"><b>06</b> JOIN</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>O que é JOIN?</h1>
+    <p class="lead"><code>JOIN</code> combina informações de tabelas diferentes usando uma coluna de relacionamento.</p>
+    <div class="diagram">CLIENTES
+   │ id_cliente
+   ▼
+VENDAS</div>
+    <div class="note"><p>O relacionamento acontece quando <code>clientes.id_cliente</code> corresponde a <code>vendas.id_cliente</code>.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Primeiro INNER JOIN">
+  <div class="header"><span class="pill"><b>07</b> INNER JOIN</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Primeiro INNER JOIN</h1>
+<pre>SELECT
+    v.id_venda,
+    c.nome,
+    v.valor_total
+FROM vendas v
+INNER JOIN clientes c
+    ON v.id_cliente = c.id_cliente;</pre>
+    <p><b>Leitura:</b> mostrar a venda, o nome do cliente e o valor total, ligando vendas a clientes.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Linha por linha">
+  <div class="header"><span class="pill"><b>08</b> Leitura técnica</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Como ler esse comando?</h1>
+    <div class="grid2">
+      <div class="tile"><strong>FROM vendas v</strong><span>A consulta começa pela tabela vendas. <code>v</code> é apelido.</span></div>
+      <div class="tile"><strong>INNER JOIN clientes c</strong><span>Relaciona com clientes. <code>c</code> é apelido.</span></div>
+      <div class="tile"><strong>ON</strong><span>Define a condição do relacionamento.</span></div>
+      <div class="tile"><strong>v.id_cliente = c.id_cliente</strong><span>O banco procura IDs correspondentes.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="O banco relaciona">
+  <div class="header"><span class="pill"><b>09</b> Raciocínio</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>O que o banco faz?</h1>
+    <div class="diagram">CLIENTES              VENDAS
+1 - Ana          101 - cliente 1
+2 - Bruno        102 - cliente 3
+3 - Carla        103 - cliente 1
+
+RESULTADO
+101 - Ana
+102 - Carla
+103 - Ana</div>
+    <div class="bigq">Qual coluna permitiu descobrir o nome do cliente?</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Três tabelas">
+  <div class="header"><span class="pill"><b>10</b> JOIN com 3 tabelas</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Venda, cliente e vendedor</h1>
+<pre>SELECT
+    v.id_venda,
+    c.nome AS cliente,
+    f.nome AS vendedor,
+    v.valor_total
+FROM vendas v
+INNER JOIN clientes c
+    ON v.id_cliente = c.id_cliente
+INNER JOIN funcionarios f
+    ON v.id_funcionario = f.id_funcionario;</pre>
+    <p><code>AS</code> muda apenas o nome exibido no resultado, não altera a tabela.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Produto e categoria">
+  <div class="header"><span class="pill"><b>11</b> Produtos</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Produto e categoria</h1>
+    <div class="bigq">Onde fica o nome da categoria de um produto?</div>
+<pre>SELECT
+    p.nome AS produto,
+    c.nome AS categoria
+FROM produtos p
+INNER JOIN categorias c
+    ON p.id_categoria = c.id_categoria;</pre>
+    <p class="muted">Na tabela produtos fica o <code>id_categoria</code>. O nome da categoria está em categorias.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Venda com vários produtos">
+  <div class="header"><span class="pill"><b>12</b> Relação N:N</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Uma venda pode ter vários produtos</h1>
+    <div class="diagram">VENDAS
+   │
+   ▼
+ITENS_VENDA
+   │
+   ▼
+PRODUTOS</div>
+    <div class="note"><p><b>Pergunta:</b> uma venda com notebook, teclado e mouse gera quantas linhas em <b>vendas</b> e quantas em <b>itens_venda</b>?</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Produtos de uma venda">
+  <div class="header"><span class="pill"><b>13</b> Itens da venda</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Consultando os produtos de uma venda</h1>
+<pre>SELECT
+    iv.id_venda,
+    p.nome AS produto,
+    iv.quantidade,
+    iv.valor_unitario,
+    iv.subtotal
+FROM itens_venda iv
+INNER JOIN produtos p
+    ON iv.id_produto = p.id_produto;</pre>
+    <p><b>itens_venda</b> registra: qual venda, qual produto, quantidade, preço usado e subtotal.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Relatório completo">
+  <div class="header"><span class="pill"><b>14</b> Relatório</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Relatório de venda completo</h1>
+<pre>SELECT
+    v.id_venda,
+    c.nome AS cliente,
+    p.nome AS produto,
+    iv.quantidade,
+    iv.valor_unitario,
+    iv.subtotal
+FROM vendas v
+INNER JOIN clientes c
+    ON v.id_cliente = c.id_cliente
+INNER JOIN itens_venda iv
+    ON v.id_venda = iv.id_venda
+INNER JOIN produtos p
+    ON iv.id_produto = p.id_produto;</pre>
+  </div>
+</section>
+
+<section class="slide" data-title="Caminho do relacionamento">
+  <div class="header"><span class="pill"><b>15</b> Antes do SQL</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Pense o caminho antes de escrever</h1>
+    <div class="bigq">Se eu quiser saber quais produtos Ana comprou, por quais tabelas preciso passar?</div>
+    <div class="flow"><div class="step">clientes</div><div class="arrow">→</div><div class="step">vendas</div><div class="arrow">→</div><div class="step">itens_venda → produtos</div></div>
+    <p class="muted">A consulta nasce do entendimento do modelo.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="INNER x LEFT">
+  <div class="header"><span class="pill"><b>16</b> Tipos de JOIN</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>INNER JOIN x LEFT JOIN</h1>
+    <div class="grid2">
+      <div class="tile"><strong>INNER JOIN</strong><span>Mostra somente registros com correspondência nas duas tabelas.</span></div>
+      <div class="tile"><strong>LEFT JOIN</strong><span>Mantém todos os registros da tabela da esquerda, mesmo sem correspondência.</span></div>
+    </div>
+    <div class="note"><p><b>Exemplo:</b> cliente sem venda não aparece no INNER JOIN, mas aparece no LEFT JOIN.</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="LEFT JOIN">
+  <div class="header"><span class="pill"><b>17</b> LEFT JOIN</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Clientes que talvez nunca compraram</h1>
+<pre>SELECT
+    c.nome,
+    v.id_venda
+FROM clientes c
+LEFT JOIN vendas v
+    ON c.id_cliente = v.id_cliente;</pre>
+    <p>O cliente sem venda aparece com <code>NULL</code> nas colunas de venda.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Sem compras">
+  <div class="header"><span class="pill"><b>18</b> NULL</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Encontrando clientes sem compras</h1>
+<pre>SELECT
+    c.nome
+FROM clientes c
+LEFT JOIN vendas v
+    ON c.id_cliente = v.id_cliente
+WHERE v.id_venda IS NULL;</pre>
+    <div class="bigq">O que significa NULL neste caso?</div>
+    <p class="muted">Não existe venda correspondente para aquele cliente.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Agregações">
+  <div class="header"><span class="pill"><b>19</b> Agregações</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>SELECT também calcula</h1>
+    <p class="lead">O banco pode contar, somar, calcular média e identificar maior ou menor valor.</p>
+    <div class="kpi"><span>COUNT()</span><span>SUM()</span><span>AVG()</span><span>MIN()</span><span>MAX()</span></div>
+    <div class="quote">Agora saímos da listagem e entramos na informação gerencial.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="COUNT">
+  <div class="header"><span class="pill"><b>20</b> COUNT</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>COUNT — contando registros</h1>
+<pre>SELECT
+    COUNT(*) AS quantidade_clientes
+FROM clientes;</pre>
+    <div class="note"><p><b>Pergunta:</b> se o resultado for 10, significa que existe um cliente chamado 10?</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="SUM">
+  <div class="header"><span class="pill"><b>21</b> SUM</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>SUM — somando valores</h1>
+    <div class="bigq">Quanto a TechStore vendeu?</div>
+<pre>SELECT
+    SUM(valor_total) AS faturamento
+FROM vendas;</pre>
+    <p>O banco calcula todas as vendas, não mostra apenas um registro.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="AVG MIN MAX">
+  <div class="header"><span class="pill"><b>22</b> Média e extremos</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>AVG, MIN e MAX</h1>
+<pre>SELECT
+    AVG(valor_total) AS ticket_medio,
+    MIN(valor_total) AS menor_venda,
+    MAX(valor_total) AS maior_venda
+FROM vendas;</pre>
+    <p><b>Ticket médio:</b> faturamento total dividido pela quantidade de vendas.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="GROUP BY">
+  <div class="header"><span class="pill"><b>23</b> GROUP BY</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Quanto cada funcionário vendeu?</h1>
+<pre>SELECT
+    id_funcionario,
+    SUM(valor_total) AS total_vendido
+FROM vendas
+GROUP BY id_funcionario;</pre>
+    <p><code>GROUP BY</code> agrupa registros para que o cálculo seja feito por grupo.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="GROUP BY + JOIN">
+  <div class="header"><span class="pill"><b>24</b> Agrupando com nomes</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>GROUP BY + JOIN</h1>
+<pre>SELECT
+    f.nome,
+    SUM(v.valor_total) AS total_vendido
+FROM vendas v
+INNER JOIN funcionarios f
+    ON v.id_funcionario = f.id_funcionario
+GROUP BY
+    f.id_funcionario,
+    f.nome;</pre>
+    <p>O relatório deixa de mostrar somente ID e passa a mostrar o nome do vendedor.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Quantidade por vendedor">
+  <div class="header"><span class="pill"><b>25</b> COUNT + LEFT JOIN</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Quantidade de vendas por funcionário</h1>
+<pre>SELECT
+    f.nome,
+    COUNT(v.id_venda) AS quantidade_vendas
+FROM funcionarios f
+LEFT JOIN vendas v
+    ON f.id_funcionario = v.id_funcionario
+GROUP BY
+    f.id_funcionario,
+    f.nome;</pre>
+    <div class="bigq">Por que usar LEFT JOIN aqui?</div>
+  </div>
+</section>
+
+<section class="slide" data-title="WHERE x HAVING">
+  <div class="header"><span class="pill"><b>26</b> Filtros</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>WHERE x HAVING</h1>
+    <div class="grid2">
+      <div class="tile"><strong>WHERE</strong><span>Filtra linhas antes do agrupamento.</span></div>
+      <div class="tile"><strong>HAVING</strong><span>Filtra grupos depois do agrupamento.</span></div>
+    </div>
+<pre>SELECT id_funcionario, SUM(valor_total) AS total_vendido
+FROM vendas
+GROUP BY id_funcionario
+HAVING SUM(valor_total) > 5000;</pre>
+  </div>
+</section>
+
+<section class="slide" data-title="Escolha do filtro">
+  <div class="header"><span class="pill"><b>27</b> Decisão</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Qual filtro usar?</h1>
+    <div class="grid2">
+      <div class="tile"><strong>Vendas acima de R$ 1.000</strong><span>Use <code>WHERE</code>, porque filtra linhas.</span></div>
+      <div class="tile"><strong>Funcionários com mais de R$ 10.000 vendidos</strong><span>Use <code>HAVING</code>, porque filtra grupos calculados.</span></div>
+    </div>
+    <div class="quote">WHERE filtra registros. HAVING filtra resultados agrupados.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Subconsulta">
+  <div class="header"><span class="pill"><b>28</b> Subquery</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Produtos acima da média</h1>
+<pre>SELECT
+    nome,
+    preco_venda
+FROM produtos
+WHERE preco_venda >
+(
+    SELECT AVG(preco_venda)
+    FROM produtos
+);</pre>
+    <p>Uma consulta é executada dentro de outra consulta.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="CASE">
+  <div class="header"><span class="pill"><b>29</b> CASE</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Classificando o estoque</h1>
+<pre>SELECT
+    nome,
+    quantidade_estoque,
+    CASE
+        WHEN quantidade_estoque = 0 THEN 'SEM ESTOQUE'
+        WHEN quantidade_estoque <= estoque_minimo THEN 'ESTOQUE CRÍTICO'
+        ELSE 'ESTOQUE NORMAL'
+    END AS situacao
+FROM produtos;</pre>
+  </div>
+</section>
+
+<section class="slide" data-title="Entendendo CASE">
+  <div class="header"><span class="pill"><b>30</b> Decisão lógica</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>CASE é uma decisão dentro da consulta</h1>
+    <div class="diagram">SE estoque = 0
+    SEM ESTOQUE
+SENÃO SE estoque <= mínimo
+    ESTOQUE CRÍTICO
+SENÃO
+    ESTOQUE NORMAL</div>
+    <div class="note"><p><b>Participação:</b> quais outras classificações poderíamos criar? Cliente VIP, venda alta, produto premium, funcionário acima da meta...</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="VIEW">
+  <div class="header"><span class="pill"><b>31</b> VIEW</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>VIEW — consulta reutilizável</h1>
+    <p class="lead">Quando um relatório é usado muitas vezes, podemos armazenar a consulta como uma <code>VIEW</code>.</p>
+<pre>CREATE VIEW vw_vendas_detalhadas AS
+SELECT
+    v.id_venda,
+    v.data_venda,
+    c.nome AS cliente,
+    f.nome AS vendedor,
+    v.valor_total
+FROM vendas v
+INNER JOIN clientes c ON v.id_cliente = c.id_cliente
+INNER JOIN funcionarios f ON v.id_funcionario = f.id_funcionario;</pre>
+  </div>
+</section>
+
+<section class="slide" data-title="Usando VIEW">
+  <div class="header"><span class="pill"><b>32</b> Reutilização</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Depois da VIEW, a consulta fica simples</h1>
+<pre>SELECT *
+FROM vw_vendas_detalhadas;</pre>
+    <div class="quote">A VIEW não substitui o conhecimento do relacionamento. Ela reutiliza uma consulta bem construída.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Evolução">
+  <div class="header"><span class="pill"><b>33</b> Visão profissional</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Da operação à análise</h1>
+    <div class="flow"><div class="step">Dados</div><div class="arrow">→</div><div class="step">JOIN</div><div class="arrow">→</div><div class="step">Informação</div></div>
+    <div class="flow"><div class="step">Cálculos</div><div class="arrow">→</div><div class="step">Agrupamentos</div><div class="arrow">→</div><div class="step">Decisão</div></div>
+    <p class="lead">O banco operacional registra. A consulta correta transforma registros em inteligência gerencial.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Perguntas da empresa">
+  <div class="header"><span class="pill"><b>34</b> Perguntas gerenciais</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>O administrador pergunta...</h1>
+    <div class="grid2">
+      <div class="tile"><strong>Quantos clientes temos?</strong><span><code>COUNT()</code></span></div>
+      <div class="tile"><strong>Quanto vendemos?</strong><span><code>SUM()</code></span></div>
+      <div class="tile"><strong>Qual ticket médio?</strong><span><code>AVG()</code></span></div>
+      <div class="tile"><strong>Quanto cada vendedor vendeu?</strong><span><code>GROUP BY</code></span></div>
+      <div class="tile"><strong>Quem passou da meta?</strong><span><code>HAVING</code></span></div>
+      <div class="tile"><strong>Estoque crítico?</strong><span><code>CASE</code></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Dinâmica 1">
+  <div class="header"><span class="pill"><b>35</b> Dinâmica</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Qual cliente mais gastou?</h1>
+    <div class="grid2">
+      <div class="tile"><strong>Tabelas</strong><span>clientes + vendas</span></div>
+      <div class="tile"><strong>Relacionamento</strong><span><code>id_cliente</code></span></div>
+      <div class="tile"><strong>Cálculo</strong><span><code>SUM(valor_total)</code></span></div>
+      <div class="tile"><strong>Agrupamento</strong><span><code>GROUP BY</code></span></div>
+    </div>
+    <p class="lead">Primeiro pensar o caminho. Depois escrever SQL.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="SQL dinâmica 1">
+  <div class="header"><span class="pill"><b>36</b> Solução guiada</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Cliente que mais gastou</h1>
+<pre>SELECT
+    c.nome,
+    SUM(v.valor_total) AS total_compras
+FROM clientes c
+INNER JOIN vendas v
+    ON c.id_cliente = v.id_cliente
+GROUP BY
+    c.id_cliente,
+    c.nome
+ORDER BY total_compras DESC;</pre>
+  </div>
+</section>
+
+<section class="slide" data-title="Dinâmica 2">
+  <div class="header"><span class="pill"><b>37</b> Dinâmica</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Qual produto foi mais vendido?</h1>
+    <div class="bigq">Quais tabelas precisamos usar?</div>
+    <div class="diagram">PRODUTOS
+   │
+   ▼
+ITENS_VENDA</div>
+    <div class="kpi"><span>JOIN</span><span>SUM()</span><span>GROUP BY</span><span>ORDER BY</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Dinâmica 3">
+  <div class="header"><span class="pill"><b>38</b> Dinâmica</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Qual categoria vendeu mais?</h1>
+    <div class="diagram">CATEGORIAS
+     ↓
+PRODUTOS
+     ↓
+ITENS_VENDA</div>
+    <p class="lead">Quanto maior a pergunta, mais importante é conhecer o modelo.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Erro comum 1">
+  <div class="header"><span class="pill"><b>39</b> Erro comum</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>SQL que executa também pode estar errado</h1>
+<pre>SELECT *
+FROM clientes, vendas;</pre>
+    <div class="note warnbox"><p>Sem condição adequada de relacionamento, a consulta pode gerar combinações indevidas.</p></div>
+<pre>SELECT *
+FROM clientes c
+INNER JOIN vendas v
+    ON c.id_cliente = v.id_cliente;</pre>
+  </div>
+</section>
+
+<section class="slide" data-title="Erro comum 2">
+  <div class="header"><span class="pill"><b>40</b> Erro comum</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>De qual tabela vem o campo?</h1>
+<pre>SELECT
+    nome,
+    SUM(valor_total)
+FROM vendas;</pre>
+    <div class="bigq">Onde está o nome?</div>
+    <p class="muted">Cliente? Funcionário? Produto? Antes de escrever SQL, identifique a origem de cada dado.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Método de consulta">
+  <div class="header"><span class="pill"><b>41</b> Método</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>5 perguntas antes de escrever SQL</h1>
+    <ol>
+      <li>O que eu quero descobrir?</li>
+      <li>Onde estão os dados?</li>
+      <li>Como as tabelas se relacionam?</li>
+      <li>Preciso calcular algo?</li>
+      <li>Preciso agrupar ou filtrar?</li>
+    </ol>
+    <div class="quote">SQL bom começa antes do teclado: começa entendendo o modelo.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Checklist oral">
+  <div class="header"><span class="pill"><b>42</b> Verificação</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Antes da prática, a turma precisa responder</h1>
+    <div class="grid2">
+      <div class="tile"><strong>JOIN</strong><span>Para que serve?</span></div>
+      <div class="tile"><strong>INNER x LEFT</strong><span>Qual a diferença?</span></div>
+      <div class="tile"><strong>GROUP BY</strong><span>Quando usar?</span></div>
+      <div class="tile"><strong>WHERE x HAVING</strong><span>Qual filtra linhas e qual filtra grupos?</span></div>
+      <div class="tile"><strong>Subquery</strong><span>O que é?</span></div>
+      <div class="tile"><strong>VIEW</strong><span>Para que serve?</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Fechamento">
+  <div class="header"><span class="pill"><b>43</b> Fechamento</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Fechamento da teoria</h1>
+    <div class="diagram">MODELAGEM
+    ↓
+TABELAS
+    ↓
+RELACIONAMENTOS
+    ↓
+DADOS
+    ↓
+CONSULTAS
+    ↓
+INFORMAÇÃO
+    ↓
+DECISÃO</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Frase final">
+  <div class="header"><span class="pill"><b>44</b> Conclusão</span><span class="counter"></span></div>
+  <div class="card">
+    <h1>Ideia para guardar</h1>
+    <div class="quote">“Um banco cheio de dados não significa conhecimento. O valor aparece quando sabemos relacionar, consultar e interpretar esses dados.”</div>
+    <p class="lead muted" style="margin-top:24px">Próxima etapa: executar essas consultas no TechStoreDB.</p>
+  </div>
+</section>
+
+</main>
+<nav class="controls" aria-label="Navegação dos slides">
+  <button id="prev" aria-label="Slide anterior">←</button>
+  <button class="primary" id="next" aria-label="Próximo slide">Próximo</button>
+  <span class="select" id="titleNow">Capa</span>
+  <button id="menu" aria-label="Ver índice">Índice</button>
+  <button id="fs" aria-label="Tela cheia">Tela</button>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const progress=document.getElementById('progress');
+const titleNow=document.getElementById('titleNow');
+let current=0;
+function show(n){
+  current=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>{
+    s.classList.toggle('active',i===current);
+    const c=s.querySelector('.counter'); if(c)c.textContent=`${String(i+1).padStart(2,'0')}/${String(slides.length).padStart(2,'0')}`;
+  });
+  progress.style.width=((current+1)/slides.length*100)+'%';
+  titleNow.textContent=slides[current].dataset.title||'';
+  history.replaceState(null,'','#'+(current+1));
+}
+document.getElementById('prev').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+document.getElementById('fs').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); };
+document.getElementById('menu').onclick=()=>{
+  const itens=slides.map((s,i)=>`${i+1}. ${s.dataset.title||'Slide'}`).join('\n');
+  const chosen=prompt('Digite o número do slide:\n\n'+itens, String(current+1));
+  const n=parseInt(chosen,10); if(!isNaN(n)) show(n-1);
+};
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(current+1)}
+  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(current-1)}
+  if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+});
+let startX=0,startY=0;
+addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-startX; const dy=e.changedTouches[0].clientY-startY;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4){ dx<0?show(current+1):show(current-1); }
+},{passive:true});
+const start=(parseInt(location.hash.replace('#',''),10)||1)-1;show(start);
+</script>
+</body>
+</html>
